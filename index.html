@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rosen Restaurant Pizzeria – Winterthur</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23c0392b'/%3E%3Ctext y='.9em' font-size='62' x='10' fill='white'%3E🌹%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0e0806;
+      --bg2:       #160d09;
+      --card:      #1c1008;
+      --rose:      #c0392b;
+      --rose-light:#e74c3c;
+      --gold:      #c9963a;
+      --gold-light:#e8b84b;
+      --cream:     #f2e8d5;
+      --muted:     #8a7360;
+      --border:    rgba(201,150,58,.18);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: .035;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 5vw;
+      background: linear-gradient(to bottom, rgba(14,8,6,.95) 0%, transparent 100%);
+      transition: background .3s;
+    }
+    nav.scrolled { background: rgba(14,8,6,.97); border-bottom: 1px solid var(--border); }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      color: var(--cream);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .25s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 40%, rgba(192,57,43,.22) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,150,58,.12) 0%, transparent 60%),
+        linear-gradient(160deg, #1a0a06 0%, #0e0806 60%, #130c05 100%);
+    }
+
+    /* decorative rose petals */
+    .petal {
+      position: absolute;
+      border-radius: 50% 50% 50% 0;
+      opacity: .06;
+      animation: floatPetal linear infinite;
+    }
+    .p1 { width:180px;height:180px; background:var(--rose); top:10%; left:8%; animation-duration:18s; animation-delay:-3s; }
+    .p2 { width:120px;height:120px; background:var(--gold); top:60%; left:75%; animation-duration:22s; animation-delay:-9s; }
+    .p3 { width:90px;height:90px;  background:var(--rose); top:80%; left:15%; animation-duration:15s; animation-delay:-6s; }
+    .p4 { width:200px;height:200px;background:var(--gold); top:20%; right:5%; animation-duration:25s; animation-delay:-12s; }
+
+    @keyframes floatPetal {
+      0%   { transform: rotate(0deg) translateY(0px) scale(1); }
+      50%  { transform: rotate(180deg) translateY(-30px) scale(1.05); }
+      100% { transform: rotate(360deg) translateY(0px) scale(1); }
+    }
+
+    .hero-inner {
+      position: relative; z-index: 2;
+      max-width: 800px; padding: 2rem 2rem;
+    }
+
+    .hero-eyebrow {
+      font-size: .68rem;
+      font-weight: 500;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.4rem;
+      opacity: 0;
+      animation: fadeUp .8s .2s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 9vw, 7.5rem);
+      font-weight: 300;
+      line-height: .95;
+      letter-spacing: -.01em;
+      color: var(--cream);
+      margin-bottom: .5rem;
+      opacity: 0;
+      animation: fadeUp .9s .4s forwards;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--rose-light);
+    }
+
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 2.8rem;
+      opacity: 0;
+      animation: fadeUp .9s .6s forwards;
+    }
+
+    .hero-actions {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp .9s .8s forwards;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .85rem 2.2rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all .25s;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--rose);
+      color: #fff;
+      border: 1px solid var(--rose);
+    }
+    .btn-primary:hover { background: var(--rose-light); border-color: var(--rose-light); transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+    .btn-outline:hover { background: rgba(201,150,58,.12); transform: translateY(-2px); }
+
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: .5rem;
+      opacity: 0;
+      animation: fadeUp .9s 1.2s forwards;
+    }
+    .hero-scroll span {
+      font-size: .6rem; letter-spacing: .25em; text-transform: uppercase; color: var(--muted);
+    }
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse { 0%,100%{opacity:.4;height:30px} 50%{opacity:1;height:48px} }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(24px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* ─── DIVIDER ─── */
+    .ornament {
+      display: flex; align-items: center; gap: 1rem;
+      margin: 0 auto 3rem;
+      max-width: 280px;
+      color: var(--gold);
+      font-size: .9rem;
+    }
+    .ornament::before, .ornament::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 7rem 5vw; }
+    .section-label {
+      font-size: .65rem; font-weight: 600; letter-spacing: .28em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: .8rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 300; line-height: 1.1;
+      color: var(--cream);
+      margin-bottom: 1.2rem;
+    }
+    .section-title em { font-style: italic; color: var(--rose-light); }
+    .section-body {
+      font-size: .88rem; line-height: 1.85; color: var(--muted);
+      max-width: 540px;
+    }
+
+    /* ─── ABOUT ─── */
+    #about {
+      background: var(--bg2);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+      aspect-ratio: 3/4;
+      max-width: 420px;
+    }
+    .about-frame {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, rgba(192,57,43,.25), rgba(201,150,58,.15));
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 6rem;
+      overflow: hidden;
+      position: relative;
+    }
+    .about-frame::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, transparent 60%, rgba(201,150,58,.08));
+    }
+    .about-frame-emoji { font-size: 7rem; animation: floatPetal 12s ease-in-out infinite; }
+
+    .about-corner {
+      position: absolute; bottom: -1.5rem; right: -1.5rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+    }
+    .about-corner .big { font-family:'Cormorant Garamond',serif; font-size:2.5rem; font-weight:300; color:var(--gold); line-height:1; }
+    .about-corner .small { font-size:.65rem; letter-spacing:.15em; text-transform:uppercase; color:var(--muted); margin-top:.2rem; }
+
+    .about-text { max-width: 480px; }
+
+    .about-features {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+      margin-top: 2.5rem;
+    }
+    .feat {
+      padding: 1.2rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+    .feat-icon { font-size: 1.4rem; margin-bottom: .5rem; }
+    .feat-title { font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--cream); margin-bottom: .3rem; }
+    .feat-desc { font-size: .77rem; color: var(--muted); line-height: 1.6; }
+
+    /* ─── MENU ─── */
+    #menu { background: var(--bg); }
+    .menu-head { text-align: center; margin-bottom: 4rem; }
+    .menu-head .section-body { margin: 0 auto; text-align: center; }
+
+    .menu-tabs {
+      display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+    .tab {
+      padding: .55rem 1.6rem;
+      font-size: .7rem; font-weight: 600; letter-spacing: .18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: transparent;
+      transition: all .25s;
+    }
+    .tab.active, .tab:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(201,150,58,.08);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1px;
+      border: 1px solid var(--border);
+      max-width: 1100px;
+      margin: 0 auto;
+      background: var(--border);
+    }
+    .menu-item {
+      background: var(--card);
+      padding: 2rem;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 1rem;
+      transition: background .2s;
+    }
+    .menu-item:hover { background: #221308; }
+    .menu-item-info {}
+    .menu-item-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-weight: 400;
+      color: var(--cream); margin-bottom: .3rem;
+    }
+    .menu-item-desc { font-size: .75rem; color: var(--muted); line-height: 1.6; }
+    .menu-item-badge {
+      font-size: .6rem; font-weight: 600; letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .25rem .6rem;
+      background: rgba(192,57,43,.2);
+      color: var(--rose-light);
+      border: 1px solid rgba(192,57,43,.3);
+      white-space: nowrap;
+      margin-top: .3rem;
+    }
+    .menu-item-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 400;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    /* ─── REVIEWS ─── */
+    #reviews {
+      background: var(--bg2);
+      text-align: center;
+      padding: 7rem 0;
+      overflow: hidden;
+    }
+    .reviews-inner { padding: 0 5vw; }
+
+    .reviews-header { margin-bottom: 3rem; }
+    .stars-big {
+      font-size: 1.8rem; letter-spacing: .12em;
+      color: var(--gold);
+      margin-bottom: .6rem;
+    }
+    .rating-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5.5rem; font-weight: 300; color: var(--cream); line-height: 1;
+    }
+    .rating-meta { font-size: .72rem; color: var(--muted); letter-spacing: .1em; margin-top: .4rem; }
+
+    /* Rating bar breakdown */
+    .rating-breakdown {
+      display: flex; flex-direction: column; gap: .45rem;
+      max-width: 280px; margin: 2rem auto 0;
+    }
+    .bar-row {
+      display: flex; align-items: center; gap: .8rem;
+    }
+    .bar-label { font-size: .65rem; color: var(--muted); width: 14px; text-align: right; }
+    .bar-track {
+      flex: 1; height: 5px; background: rgba(255,255,255,.07); border-radius: 3px; overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%; border-radius: 3px;
+      background: linear-gradient(90deg, var(--rose), var(--gold));
+      width: 0;
+      transition: width 1.2s ease;
+    }
+    .bar-count { font-size: .62rem; color: var(--muted); width: 22px; }
+
+    /* Source badges */
+    .source-badges {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      margin: 3rem auto;
+      max-width: 600px;
+    }
+    .source-badge {
+      display: flex; align-items: center; gap: .6rem;
+      padding: .6rem 1.4rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: .72rem; color: var(--cream);
+    }
+    .source-badge .badge-icon { font-size: 1rem; }
+    .source-badge .badge-score { color: var(--gold); font-weight: 600; }
+
+    /* Carousel track */
+    .carousel-wrap {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+      margin-bottom: 1.5rem;
+    }
+    .carousel-track {
+      display: flex;
+      gap: 1.5rem;
+      width: max-content;
+      animation: scrollLeft 48s linear infinite;
+    }
+    .carousel-track:hover { animation-play-state: paused; }
+    .carousel-track2 {
+      animation-direction: reverse;
+      animation-duration: 55s;
+    }
+
+    @keyframes scrollLeft {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .review-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 2rem 2rem 1.8rem;
+      position: relative;
+      width: 320px;
+      flex-shrink: 0;
+      text-align: left;
+      transition: border-color .3s;
+    }
+    .review-card:hover { border-color: rgba(201,150,58,.4); }
+
+    .review-card::before {
+      content: '\201C';
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem; line-height: .7;
+      color: var(--rose);
+      opacity: .25;
+      position: absolute; top: 1.2rem; left: 1.5rem;
+    }
+
+    .review-top {
+      display: flex; align-items: center; gap: .9rem; margin-bottom: 1.2rem;
+    }
+    .review-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose), var(--gold));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; font-weight: 600; color: white;
+      flex-shrink: 0;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .review-name-wrap {}
+    .review-name { font-size: .8rem; font-weight: 600; color: var(--cream); margin-bottom: .1rem; }
+    .review-platform { font-size: .62rem; color: var(--muted); letter-spacing: .08em; }
+
+    .review-stars { font-size: .8rem; color: var(--gold); margin-bottom: .9rem; letter-spacing: .05em; }
+    .review-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.06rem; font-style: italic;
+      line-height: 1.72; color: var(--cream);
+    }
+    .review-date { font-size: .62rem; color: var(--muted); margin-top: 1rem; letter-spacing: .06em; }
+
+    /* ─── HOURS & LOCATION ─── */
+    #info {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+      align-items: start;
+      background: var(--bg);
+    }
+
+    .hours-list { list-style: none; margin-top: 2rem; }
+    .hours-list li {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: .9rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: .82rem;
+    }
+    .hours-list .day { color: var(--cream); font-weight: 500; letter-spacing: .06em; }
+    .hours-list .time { color: var(--muted); font-family: 'Cormorant Garamond',serif; font-size: 1rem; }
+    .hours-list .closed { color: var(--rose); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+
+    .contact-items { margin-top: 2rem; display: flex; flex-direction: column; gap: 1.2rem; }
+    .contact-item {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1.2rem 1.5rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      text-decoration: none;
+      transition: border-color .25s;
+    }
+    .contact-item:hover { border-color: var(--gold); }
+    .contact-icon { font-size: 1.3rem; flex-shrink: 0; }
+    .contact-label { font-size: .65rem; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); margin-bottom: .2rem; }
+    .contact-value { font-size: .88rem; color: var(--cream); }
+
+    .map-placeholder {
+      width: 100%; height: 260px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: .8rem;
+      margin-top: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .map-placeholder::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(201,150,58,.05) 40px),
+        repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(201,150,58,.05) 40px);
+    }
+    .map-pin { font-size: 2.5rem; position: relative; z-index: 1; animation: bounce 2s ease-in-out infinite; }
+    @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    .map-text { font-size: .8rem; color: var(--muted); position: relative; z-index: 1; text-align:center; line-height:1.7; }
+    .map-link {
+      display: inline-block; position: relative; z-index: 1;
+      font-size: .68rem; font-weight: 600; letter-spacing: .15em;
+      text-transform: uppercase;
+      padding: .55rem 1.4rem;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      text-decoration: none;
+      transition: all .2s;
+    }
+    .map-link:hover { background: rgba(201,150,58,.12); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 3rem 5vw;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      gap: 2rem;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 600;
+      color: var(--cream);
+    }
+    .footer-logo span { color: var(--gold); }
+
+    .footer-center { text-align: center; }
+    .footer-rose { font-size: 1.5rem; opacity: .6; }
+    .footer-copy { font-size: .65rem; color: var(--muted); letter-spacing: .1em; margin-top: .3rem; }
+
+    .footer-right { text-align: right; }
+    .footer-links { display: flex; gap: 1.5rem; justify-content: flex-end; }
+    .footer-links a { font-size: .68rem; color: var(--muted); text-decoration: none; letter-spacing: .12em; text-transform: uppercase; transition: color .2s; }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ─── SCROLL ANIMATIONS ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      #about { grid-template-columns: 1fr; gap: 3rem; }
+      .about-visual { max-width: 300px; margin: 0 auto; }
+      #info { grid-template-columns: 1fr; gap: 3rem; }
+      footer { grid-template-columns: 1fr; text-align: center; }
+      .footer-right { text-align: center; }
+      .footer-links { justify-content: center; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">Rosen <span>✦</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">Über uns</a></li>
+      <li><a href="#menu">Speisekarte</a></li>
+      <li><a href="#reviews">Bewertungen</a></li>
+      <li><a href="#info">Kontakt</a></li>
+    </ul>
+    <a href="tel:+41783230333" class="btn btn-primary" style="font-size:.65rem;padding:.6rem 1.4rem;">Reservieren</a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg">
+      <div class="petal p1"></div>
+      <div class="petal p2"></div>
+      <div class="petal p3"></div>
+      <div class="petal p4"></div>
+    </div>
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Loorstrasse 31 · Winterthur</p>
+      <h1 class="hero-title">Restaurant<br><em>Rosen</em></h1>
+      <p class="hero-sub">Türkische &amp; Italienische Küche · Frisch. Herzlich. Unvergesslich.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn btn-primary">Speisekarte</a>
+        <a href="#info" class="btn btn-outline">Tisch reservieren</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Entdecken</span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-visual reveal">
+      <div class="about-frame">
+        <span class="about-frame-emoji">🌹</span>
+      </div>
+      <div class="about-corner">
+        <div class="big">4.8</div>
+        <div class="small">⭐ 235+ Bewertungen</div>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <p class="section-label">Unsere Geschichte</p>
+      <h2 class="section-title">Frisch. Familie.<br><em>Leidenschaft.</em></h2>
+      <p class="section-body">Das Rosen Restaurant ist ein lokaler Liebling in Winterthur – bekannt für authentische türkische und italienische Küche, die mit echtem Herzblut zubereitet wird. Unser Taschenbrot backen wir für jeden Kebab frisch, unsere Falafel sind hausgemacht und unsere Pizzen kommen direkt aus der Seele.</p>
+      <p class="section-body" style="margin-top:1rem;">Ob schnelles Mittagessen, gemütliches Abendessen oder Take-away – bei uns fühlt ihr euch wie zuhause.</p>
+
+      <div class="about-features">
+        <div class="feat">
+          <div class="feat-icon">🫓</div>
+          <div class="feat-title">Frisches Brot</div>
+          <div class="feat-desc">Für jeden Kebab frisch gebackenes Taschenbrot.</div>
+        </div>
+        <div class="feat">
+          <div class="feat-icon">🧆</div>
+          <div class="feat-title">Hausgemacht</div>
+          <div class="feat-desc">Falafel, Saucen und Teige – alles selbst gemacht.</div>
+        </div>
+        <div class="feat">
+          <div class="feat-icon">🌿</div>
+          <div class="feat-title">Frische Zutaten</div>
+          <div class="feat-desc">Täglich frische Produkte für höchste Qualität.</div>
+        </div>
+        <div class="feat">
+          <div class="feat-icon">🚗</div>
+          <div class="feat-title">Gratis Parkplatz</div>
+          <div class="feat-desc">Kostenlose Parkmöglichkeiten direkt beim Restaurant.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="menu-head reveal">
+      <p class="section-label">Was wir anbieten</p>
+      <h2 class="section-title">Unsere <em>Spezialitäten</em></h2>
+      <p class="section-body">Von saftigen Kebabs bis zur knusprigen Pizza – alles frisch zubereitet mit Liebe und Tradition.</p>
+    </div>
+    <div class="menu-tabs reveal">
+      <button class="tab active" onclick="filterMenu('all', this)">Alle</button>
+      <button class="tab" onclick="filterMenu('kebab', this)">Kebab & Döner</button>
+      <button class="tab" onclick="filterMenu('pizza', this)">Pizza</button>
+      <button class="tab" onclick="filterMenu('vegi', this)">Vegetarisch</button>
+    </div>
+
+    <div class="menu-grid reveal" id="menuGrid">
+      <!-- Kebab -->
+      <div class="menu-item" data-cat="kebab">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Döner Kebab</div>
+          <div class="menu-item-desc">Saftiges Fleisch im frisch gebackenen Taschenbrot, mit Salat und hausgemachter Sauce.</div>
+          <div class="menu-item-badge">Bestseller</div>
+        </div>
+        <div class="menu-item-price">ab CHF 12</div>
+      </div>
+      <div class="menu-item" data-cat="kebab">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Dürüm Kebab</div>
+          <div class="menu-item-desc">Zart gegrilltes Fleisch im knusprigen Fladenbrot gerollt, mit frischem Gemüse.</div>
+        </div>
+        <div class="menu-item-price">ab CHF 13</div>
+      </div>
+      <div class="menu-item" data-cat="kebab">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Adana Kebab</div>
+          <div class="menu-item-desc">Würziges Hackfleisch vom Grill, serviert mit Reis und gegrilltem Gemüse.</div>
+        </div>
+        <div class="menu-item-price">ab CHF 18</div>
+      </div>
+      <!-- Pizza -->
+      <div class="menu-item" data-cat="pizza">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Pizza Margherita</div>
+          <div class="menu-item-desc">Klassisch mit Tomatensauce, Mozzarella und frischem Basilikum.</div>
+        </div>
+        <div class="menu-item-price">ab CHF 14</div>
+      </div>
+      <div class="menu-item" data-cat="pizza">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Pizza Gemischte</div>
+          <div class="menu-item-desc">Tomatensauce, Mozzarella, Peperoni, Salami, Champignons, Zwiebeln.</div>
+          <div class="menu-item-badge">Beliebt</div>
+        </div>
+        <div class="menu-item-price">ab CHF 18</div>
+      </div>
+      <div class="menu-item" data-cat="pizza">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Lahmacun</div>
+          <div class="menu-item-desc">Dünner türkischer Flammkuchen mit würzigem Hackfleisch, Tomaten und Kräutern.</div>
+        </div>
+        <div class="menu-item-price">ab CHF 10</div>
+      </div>
+      <!-- Vegi -->
+      <div class="menu-item" data-cat="vegi">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Falafel Teller</div>
+          <div class="menu-item-desc">Hausgemachte, knusprige Falafel mit Hummus, Salat und Pitabrot.</div>
+          <div class="menu-item-badge">Vegan</div>
+        </div>
+        <div class="menu-item-price">ab CHF 15</div>
+      </div>
+      <div class="menu-item" data-cat="vegi">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Falafel Döner</div>
+          <div class="menu-item-desc">Knusprige Falafel im frischen Taschenbrot mit Sauce und Gemüse.</div>
+          <div class="menu-item-badge">Vegan</div>
+        </div>
+        <div class="menu-item-price">ab CHF 12</div>
+      </div>
+      <div class="menu-item" data-cat="vegi pizza">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Pizza Funghi</div>
+          <div class="menu-item-desc">Tomatensauce, Mozzarella und frische Champignons – einfach und köstlich.</div>
+        </div>
+        <div class="menu-item-price">ab CHF 15</div>
+      </div>
+    </div>
+
+    <p class="reveal" style="text-align:center;margin-top:2.5rem;font-size:.75rem;color:var(--muted);">
+      Dies ist eine Auswahl. Rufen Sie uns an für die vollständige Speisekarte: <a href="tel:+41783230333" style="color:var(--gold);">+41 78 323 03 33</a>
+    </p>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="reviews-inner">
+      <div class="reviews-header reveal">
+        <p class="section-label">Was unsere Gäste sagen</p>
+        <div class="stars-big">★★★★★</div>
+        <div class="rating-num">4.8</div>
+        <div class="rating-meta">aus 235+ verifizierten Bewertungen</div>
+
+        <div class="rating-breakdown" id="ratingBars">
+          <div class="bar-row"><span class="bar-label">5</span><div class="bar-track"><div class="bar-fill" data-w="92%"></div></div><span class="bar-count">216</span></div>
+          <div class="bar-row"><span class="bar-label">4</span><div class="bar-track"><div class="bar-fill" data-w="5%"></div></div><span class="bar-count">12</span></div>
+          <div class="bar-row"><span class="bar-label">3</span><div class="bar-track"><div class="bar-fill" data-w="2%"></div></div><span class="bar-count">5</span></div>
+          <div class="bar-row"><span class="bar-label">2</span><div class="bar-track"><div class="bar-fill" data-w="1%"></div></div><span class="bar-count">2</span></div>
+          <div class="bar-row"><span class="bar-label">1</span><div class="bar-track"><div class="bar-fill" data-w="0%"></div></div><span class="bar-count">0</span></div>
+        </div>
+      </div>
+
+      <div class="source-badges reveal">
+        <div class="source-badge"><span class="badge-icon">🟡</span> Google &nbsp;<span class="badge-score">4.8 ★</span></div>
+        <div class="source-badge"><span class="badge-icon">🔵</span> Facebook &nbsp;<span class="badge-score">5.0 ★</span></div>
+        <div class="source-badge"><span class="badge-icon">🟠</span> Tripadvisor &nbsp;<span class="badge-score">Exzellent</span></div>
+      </div>
+    </div>
+
+    <!-- Row 1 -->
+    <div class="carousel-wrap reveal">
+      <div class="carousel-track" id="track1">
+        <div class="review-card">
+          <div class="review-top">
+            <div class="review-avatar">L</div>
+            <div class="review-name-wrap">
+              <div class="review-name">Lukas M.</div>
+              <div class="review-platform">Google · Winterthur</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Selten einen besseren Kebab gegessen. Das Brot ist für jeden einzelnen frisch gebacken – das merkt man sofort. Wir kommen immer wieder gerne!</p>
+          <div class="review-date">März 2025</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#2c7a4b,#c9963a)">S</div>
+            <div class="review-name-wrap">
+              <div class="review-name">Sabrina K.</div>
+              <div class="review-platform">Google · Winterthur</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Bester Kebap in Winterthur. Punkt. Der Chef und sein Team sind unglaublich freundlich und die Qualität ist absolut top. Geheimtipp!</p>
+          <div class="review-date">Januar 2025</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#1a4a8a,#c0392b)">M</div>
+            <div class="review-name-wrap">
+              <div class="review-name">Marco P.</div>
+              <div class="review-platform">Google · Zürich</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Als Döner-Skeptiker war ich wirklich überrascht. Die Falafel sind hausgemacht und die Saucen unvergleichlich. Werde öfters nach Winterthur kommen!</p>
+          <div class="review-date">Februar 2025</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#6a2c8a,#e8b84b)">A</div>
+            <div class="review-name-wrap">
+              <div class="review-name">Anna-Lena F.</div>
+              <div class="review-platform">Google · Winterthur</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Das Taschenbrot ist ein Erlebnis für sich – noch nie so frisches Brot bei einem Kebab gehabt. Die Atmosphäre ist familiär und herzlich. Sehr empfehlenswert!</p>
+          <div class="review-date">April 2025</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#8a4a1a,#c9963a)">T</div>
+            <div class="review-name-wrap">
+              <div class="review-name">Thomas B.</div>
+              <div class="review-platform">Tripadvisor</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Der Winterthurer Schmelztiegel für Döner- und Kebab-Liebhaber. Alles wird frisch zubereitet. Kurze Wartezeit ist die Qualität absolut wert. Bin begeistert!</p>
+          <div class="review-date">Dezember 2024</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#1a6a4a,#e74c3c)">N</div>
+            <div class="review-name-wrap">
+              <div class="review-name">Nina R.</div>
+              <div class="review-platform">Facebook</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">100% empfehlenswert! Die Pizza ist dünn, knusprig und mit hochwertigen Zutaten belegt. Der Lahmacun ist eine Offenbarung. Wir kommen regelmässig.</p>
+          <div class="review-date">November 2024</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#4a1a6a,#c0392b)">R</div>
+            <div class="review-name-wrap">
+              <div class="review-name">Rafael D.</div>
+              <div class="review-platform">Google · Frauenfeld</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Fahre extra von Frauenfeld nach Winterthur wegen dem Rosen! Der Adana Kebab ist spektakulär. Frisches Fleisch, perfekte Gewürze. Einfach unschlagbar!</p>
+          <div class="review-date">Oktober 2024</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#1a3a6a,#e8b84b)">J</div>
+            <div class="review-name-wrap">
+              <div class="review-name">Julia W.</div>
+              <div class="review-platform">Google · Winterthur</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Als Vegetarierin bin ich begeistert – die Falafel sind die besten die ich je gegessen habe. Aussen knusprig, innen zart. Danke Rosen-Team für dieses Erlebnis!</p>
+          <div class="review-date">September 2024</div>
+        </div>
+        <!-- duplicate for seamless loop -->
+        <div class="review-card">
+          <div class="review-top">
+            <div class="review-avatar">L</div>
+            <div class="review-name-wrap"><div class="review-name">Lukas M.</div><div class="review-platform">Google · Winterthur</div></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Selten einen besseren Kebab gegessen. Das Brot ist für jeden einzelnen frisch gebacken – das merkt man sofort. Wir kommen immer wieder gerne!</p>
+          <div class="review-date">März 2025</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#2c7a4b,#c9963a)">S</div>
+            <div class="review-name-wrap"><div class="review-name">Sabrina K.</div><div class="review-platform">Google · Winterthur</div></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Bester Kebap in Winterthur. Punkt. Der Chef und sein Team sind unglaublich freundlich und die Qualität ist absolut top. Geheimtipp!</p>
+          <div class="review-date">Januar 2025</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#1a4a8a,#c0392b)">M</div>
+            <div class="review-name-wrap"><div class="review-name">Marco P.</div><div class="review-platform">Google · Zürich</div></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Als Döner-Skeptiker war ich wirklich überrascht. Die Falafel sind hausgemacht und die Saucen unvergleichlich. Werde öfters nach Winterthur kommen!</p>
+          <div class="review-date">Februar 2025</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#6a2c8a,#e8b84b)">A</div>
+            <div class="review-name-wrap"><div class="review-name">Anna-Lena F.</div><div class="review-platform">Google · Winterthur</div></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Das Taschenbrot ist ein Erlebnis für sich – noch nie so frisches Brot bei einem Kebab gehabt. Die Atmosphäre ist familiär und herzlich. Sehr empfehlenswert!</p>
+          <div class="review-date">April 2025</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#8a4a1a,#c9963a)">T</div>
+            <div class="review-name-wrap"><div class="review-name">Thomas B.</div><div class="review-platform">Tripadvisor</div></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Der Winterthurer Schmelztiegel für Döner- und Kebab-Liebhaber. Alles wird frisch zubereitet. Kurze Wartezeit ist die Qualität absolut wert. Bin begeistert!</p>
+          <div class="review-date">Dezember 2024</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#1a6a4a,#e74c3c)">N</div>
+            <div class="review-name-wrap"><div class="review-name">Nina R.</div><div class="review-platform">Facebook</div></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">100% empfehlenswert! Die Pizza ist dünn, knusprig und mit hochwertigen Zutaten belegt. Der Lahmacun ist eine Offenbarung. Wir kommen regelmässig.</p>
+          <div class="review-date">November 2024</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#4a1a6a,#c0392b)">R</div>
+            <div class="review-name-wrap"><div class="review-name">Rafael D.</div><div class="review-platform">Google · Frauenfeld</div></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Fahre extra von Frauenfeld nach Winterthur wegen dem Rosen! Der Adana Kebab ist spektakulär. Frisches Fleisch, perfekte Gewürze. Einfach unschlagbar!</p>
+          <div class="review-date">Oktober 2024</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#1a3a6a,#e8b84b)">J</div>
+            <div class="review-name-wrap"><div class="review-name">Julia W.</div><div class="review-platform">Google · Winterthur</div></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Als Vegetarierin bin ich begeistert – die Falafel sind die besten die ich je gegessen habe. Aussen knusprig, innen zart. Danke Rosen-Team für dieses Erlebnis!</p>
+          <div class="review-date">September 2024</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2 (reverse direction) -->
+    <div class="carousel-wrap reveal">
+      <div class="carousel-track carousel-track2" id="track2">
+        <div class="review-card">
+          <div class="review-top">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#6a1a2a,#e8b84b)">K</div>
+            <div class="review-name-wrap"><div class="review-name">Kevin H.</div><div class="review-platform">Google · Zürich</div></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Frisch, lecker, günstig – was will man mehr? Der Dürüm ist einfach unschlagbar. Knuspriges Brot, zartes Fleisch, perfekte Balance. Ein Muss in Winterthur!</p>
+          <div class="review-date">Mai 2025</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#1a5a3a,#c0392b)">P</div>
+            <div class="review-name-wrap"><div class="review-name">Patricia L.</div><div class="review-platform">Google · Winterthur</div></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Das Rosen ist unser Stammlokal seit Jahren. Die Qualität ist immer konstant hoch und das Personal behandelt jeden Gast wie einen alten Bekannten. Top!</p>
+          <div class="review-date">April 2025</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#3a1a6a,#c9963a)">D</div>
+            <div class="review-name-wrap"><div class="review-name">Dominik S.</div><div class="review-platform">Tripadvisor</div></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Die Hausgemachten Falafel haben mein Leben verändert! Klingt dramatisch, aber nach dem ersten Biss war klar: das ist etwas besonderes. Grossartige Qualität.</p>
+          <div class="review-date">März 2025</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#5a1a1a,#e8b84b)">Y</div>
+            <div class="review-name-wrap"><div class="review-name">Yeliz A.</div><div class="review-platform">Google · Winterthur</div></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Als Türkin sage ich: authentischer geht es kaum! Das Lahmacun erinnert mich an meine Kindheit in Istanbul. Chapeau an das Rosen-Team!</p>
+          <div class="review-date">Februar 2025</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#1a4a7a,#e74c3c)">F</div>
+            <div class="review-name-wrap"><div class="review-name">Florian G.</div><div class="review-platform">Google · Schaffhausen</div></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Meine Kollegen und ich kommen jeden Freitag zum Mittagessen ins Rosen. Die Portionen sind grosszügig, die Preise fair und der Geschmack unschlagbar gut.</p>
+          <div class="review-date">Januar 2025</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#1a6a2a,#c9963a)">V</div>
+            <div class="review-name-wrap"><div class="review-name">Valentina M.</div><div class="review-platform">Facebook</div></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Habe das Rosen meinen Eltern empfohlen und sie sind jetzt auch Stammgäste. Das sagt alles! Familiäre Atmosphäre, herzlicher Service, frische Küche.</p>
+          <div class="review-date">Dezember 2024</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#6a3a1a,#e74c3c)">B</div>
+            <div class="review-name-wrap"><div class="review-name">Benjamin C.</div><div class="review-platform">Google · Winterthur</div></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Ich habe viele Kebab-Läden in der Schweiz ausprobiert, aber das Rosen ist und bleibt Nummer 1 für mich. Das frische Brot macht den entscheidenden Unterschied!</p>
+          <div class="review-date">November 2024</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#2a1a6a,#c0392b)">C</div>
+            <div class="review-name-wrap"><div class="review-name">Christina O.</div><div class="review-platform">Google · Winterthur</div></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Schneller, freundlicher Service und das Essen ist immer perfekt. Selbst wenn es voll ist, bekommt man sein Essen rasch. Absoluter Liebling in der Stadt!</p>
+          <div class="review-date">Oktober 2024</div>
+        </div>
+        <!-- duplicates -->
+        <div class="review-card">
+          <div class="review-top"><div class="review-avatar" style="background:linear-gradient(135deg,#6a1a2a,#e8b84b)">K</div><div class="review-name-wrap"><div class="review-name">Kevin H.</div><div class="review-platform">Google · Zürich</div></div></div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Frisch, lecker, günstig – was will man mehr? Der Dürüm ist einfach unschlagbar. Knuspriges Brot, zartes Fleisch, perfekte Balance. Ein Muss in Winterthur!</p>
+          <div class="review-date">Mai 2025</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top"><div class="review-avatar" style="background:linear-gradient(135deg,#1a5a3a,#c0392b)">P</div><div class="review-name-wrap"><div class="review-name">Patricia L.</div><div class="review-platform">Google · Winterthur</div></div></div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Das Rosen ist unser Stammlokal seit Jahren. Die Qualität ist immer konstant hoch und das Personal behandelt jeden Gast wie einen alten Bekannten. Top!</p>
+          <div class="review-date">April 2025</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top"><div class="review-avatar" style="background:linear-gradient(135deg,#3a1a6a,#c9963a)">D</div><div class="review-name-wrap"><div class="review-name">Dominik S.</div><div class="review-platform">Tripadvisor</div></div></div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Die Hausgemachten Falafel haben mein Leben verändert! Klingt dramatisch, aber nach dem ersten Biss war klar: das ist etwas besonderes. Grossartige Qualität.</p>
+          <div class="review-date">März 2025</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top"><div class="review-avatar" style="background:linear-gradient(135deg,#5a1a1a,#e8b84b)">Y</div><div class="review-name-wrap"><div class="review-name">Yeliz A.</div><div class="review-platform">Google · Winterthur</div></div></div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Als Türkin sage ich: authentischer geht es kaum! Das Lahmacun erinnert mich an meine Kindheit in Istanbul. Chapeau an das Rosen-Team!</p>
+          <div class="review-date">Februar 2025</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top"><div class="review-avatar" style="background:linear-gradient(135deg,#1a4a7a,#e74c3c)">F</div><div class="review-name-wrap"><div class="review-name">Florian G.</div><div class="review-platform">Google · Schaffhausen</div></div></div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Meine Kollegen und ich kommen jeden Freitag zum Mittagessen ins Rosen. Die Portionen sind grosszügig, die Preise fair und der Geschmack unschlagbar gut.</p>
+          <div class="review-date">Januar 2025</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top"><div class="review-avatar" style="background:linear-gradient(135deg,#1a6a2a,#c9963a)">V</div><div class="review-name-wrap"><div class="review-name">Valentina M.</div><div class="review-platform">Facebook</div></div></div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Habe das Rosen meinen Eltern empfohlen und sie sind jetzt auch Stammgäste. Das sagt alles! Familiäre Atmosphäre, herzlicher Service, frische Küche.</p>
+          <div class="review-date">Dezember 2024</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top"><div class="review-avatar" style="background:linear-gradient(135deg,#6a3a1a,#e74c3c)">B</div><div class="review-name-wrap"><div class="review-name">Benjamin C.</div><div class="review-platform">Google · Winterthur</div></div></div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Ich habe viele Kebab-Läden in der Schweiz ausprobiert, aber das Rosen ist und bleibt Nummer 1 für mich. Das frische Brot macht den entscheidenden Unterschied!</p>
+          <div class="review-date">November 2024</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top"><div class="review-avatar" style="background:linear-gradient(135deg,#2a1a6a,#c0392b)">C</div><div class="review-name-wrap"><div class="review-name">Christina O.</div><div class="review-platform">Google · Winterthur</div></div></div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Schneller, freundlicher Service und das Essen ist immer perfekt. Selbst wenn es voll ist, bekommt man sein Essen rasch. Absoluter Liebling in der Stadt!</p>
+          <div class="review-date">Oktober 2024</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-inner">
+      <p class="reveal" style="font-size:.72rem;color:var(--muted);margin-top:2.5rem;">
+        <a href="https://www.google.com/maps/place/Rosen/@47.493,8.729,17z" target="_blank" style="color:var(--gold);text-decoration:none;">→ Alle Bewertungen auf Google lesen</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- INFO -->
+  <section id="info">
+    <div class="reveal">
+      <p class="section-label">Öffnungszeiten</p>
+      <h2 class="section-title">Wann wir<br><em>für Sie da sind</em></h2>
+      <ul class="hours-list">
+        <li><span class="day">Montag</span> <span class="closed">Geschlossen</span></li>
+        <li><span class="day">Dienstag</span> <span class="time">11:30–14:00 · 17:00–22:00</span></li>
+        <li><span class="day">Mittwoch</span> <span class="time">11:30–14:00 · 17:00–22:00</span></li>
+        <li><span class="day">Donnerstag</span> <span class="time">11:30–14:00 · 17:00–22:00</span></li>
+        <li><span class="day">Freitag</span> <span class="time">11:30–14:00 · 17:00–22:00</span></li>
+        <li><span class="day">Samstag</span> <span class="time">11:30–22:00</span></li>
+        <li><span class="day">Sonntag</span> <span class="time">12:00–22:00</span></li>
+      </ul>
+    </div>
+
+    <div class="reveal">
+      <p class="section-label">Adresse & Kontakt</p>
+      <h2 class="section-title">So finden Sie<br><em>uns</em></h2>
+
+      <div class="contact-items">
+        <a href="https://maps.google.com/?q=Loorstrasse+31+8400+Winterthur" target="_blank" class="contact-item">
+          <span class="contact-icon">📍</span>
+          <div>
+            <div class="contact-label">Adresse</div>
+            <div class="contact-value">Loorstrasse 31, 8400 Winterthur</div>
+          </div>
+        </a>
+        <a href="tel:+41783230333" class="contact-item">
+          <span class="contact-icon">📞</span>
+          <div>
+            <div class="contact-label">Telefon</div>
+            <div class="contact-value">+41 78 323 03 33</div>
+          </div>
+        </a>
+        <a href="mailto:rosenrestaurant@gmail.com" class="contact-item">
+          <span class="contact-icon">✉️</span>
+          <div>
+            <div class="contact-label">E-Mail</div>
+            <div class="contact-value">rosenrestaurant@gmail.com</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="map-placeholder">
+        <span class="map-pin">📍</span>
+        <span class="map-text">Loorstrasse 31, 8400 Winterthur<br>Kostenlose Parkplätze vorhanden</span>
+        <a href="https://maps.google.com/?q=Loorstrasse+31+8400+Winterthur" target="_blank" class="map-link">In Google Maps öffnen</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Rosen <span>✦</span> Pizzeria</div>
+    <div class="footer-center">
+      <div class="footer-rose">🌹</div>
+      <div class="footer-copy">© 2025 Rosen Restaurant Pizzeria<br>Winterthur · Schweiz</div>
+    </div>
+    <div class="footer-right">
+      <div class="footer-links">
+        <a href="#menu">Speisekarte</a>
+        <a href="tel:+41783230333">Anrufen</a>
+        <a href="https://www.facebook.com/Rosenrestaurant/" target="_blank">Facebook</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Rating bars animate on scroll
+    const barsSection = document.getElementById('ratingBars');
+    const barsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          document.querySelectorAll('.bar-fill').forEach(bar => {
+            bar.style.width = bar.dataset.w;
+          });
+          barsObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.3 });
+    if (barsSection) barsObserver.observe(barsSection);
+
+    // Nav scroll
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          // stagger children if grid
+          const children = e.target.querySelectorAll('.menu-item, .review-card, .feat');
+          children.forEach((child, i) => {
+            setTimeout(() => child.style.opacity = '1', i * 80);
+          });
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(r => observer.observe(r));
+
+    // Menu filter
+    function filterMenu(cat, btn) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.menu-item').forEach(item => {
+        if (cat === 'all' || item.dataset.cat?.includes(cat)) {
+          item.style.display = 'flex';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
